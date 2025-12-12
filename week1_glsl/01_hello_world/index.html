@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Day 1: Hello GLSL</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="sandbox"></canvas>
+    <script type="text/javascript" src="../lib/GlslCanvas.js"></script>
+    <script>
+        window.addEventListener('load', function () {
+            var canvas = document.getElementById('sandbox');
+            if (!window.GlslCanvas) {
+                alert('GlslCanvas not loaded. Please check your internet connection.');
+                return;
+            }
+            var sandbox = new GlslCanvas(canvas);
+
+            fetch('shader.frag')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(shader => {
+                    sandbox.load(shader);
+                })
+                .catch(error => {
+                    console.error('Error loading shader:', error);
+                    // Fallback to red if loading fails
+                    sandbox.load('void main() { gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); }');
+                });
+        });
+    </script>
+</body>
+
+</html>
